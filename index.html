@@ -1,0 +1,38 @@
+<!doctype html><html lang="es-AR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grabación">
+<title>Grabación interactiva</title>
+<meta name="claude:search" content="Grabación de pantalla interactiva. Se toca el ícono en la pantalla del teléfono y se reproduce la apertura de la app. Video vertical a pantalla completa con botón para repetir.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#000;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{position:fixed;inset:0}
+body{display:flex;align-items:center;justify-content:center;container-type:size}
+main{position:relative;width:min(100cqw,45cqh);aspect-ratio:288/640}
+video{width:100%;height:100%;display:block}
+button{position:absolute;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#icono{left:29%;top:43.5%;width:19%;height:10.5%;background:transparent;border-radius:14px}
+#icono:focus-visible,#otra:focus-visible{outline:3px solid #ff9f0a}
+#otra{left:50%;bottom:11%;transform:translateX(-50%);padding:10px 20px;border-radius:99px;background:rgba(0,0,0,.75);color:#fff;font:600 15px system-ui,sans-serif;white-space:nowrap}
+[hidden]{display:none}
+</style></head><body><main>
+<video id="v" playsinline preload="auto" poster="inicio.jpg" src="video.mp4"></video>
+<button id="icono" aria-label="Abrir la app Roblox"></button>
+<button id="otra" hidden>Volver al inicio</button>
+</main><script>
+const INICIO=1.6; // segundo justo antes del toque
+const v=document.getElementById('v'),icono=document.getElementById('icono'),otra=document.getElementById('otra');
+const rebobinar=()=>{v.pause();v.currentTime=INICIO};
+v.addEventListener('loadedmetadata',()=>{if(!icono.hidden)rebobinar()},{once:true});v.load();
+icono.onclick=()=>{icono.hidden=true;
+  if(v.readyState>0&&Math.abs(v.currentTime-INICIO)>.1)v.currentTime=INICIO;
+  v.muted=false;
+  v.play().catch(()=>{v.muted=true;return v.play()}).catch(()=>{icono.hidden=false});
+  if(v.readyState===0)v.addEventListener('loadedmetadata',()=>{v.currentTime=INICIO;v.play()},{once:true});
+};
+v.onended=()=>{otra.hidden=false};
+otra.onclick=()=>{rebobinar();otra.hidden=true;icono.hidden=false};
+</script></body></html>
